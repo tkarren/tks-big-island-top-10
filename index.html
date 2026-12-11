@@ -4,6 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TK’s Big Island Top 10</title>
+<meta name="description" content="Tom Karren’s curated Big Island list: beaches, poke, snorkel spots, bike routes, sunset missions, and local favorites, filterable by region with a map view.">
+<meta name="theme-color" content="#052637">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff4f1f'/%3E%3Cstop offset='1' stop-color='%23ffb347'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23052637'/%3E%3Cpath d='M6 46 L24 18 L32 30 L40 22 L58 46 Z' fill='url(%23g)'/%3E%3Cpath d='M4 50 Q16 44 28 50 T52 50 T64 50 V64 H0 V50 Z' fill='%2353e8ff'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://tks-big-island-top-10.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TK’s Big Island Top 10">
+<meta property="og:title" content="TK’s Big Island Top 10">
+<meta property="og:description" content="Tom Karren’s curated Big Island list: beaches, poke, snorkel spots, bike routes, sunset missions, and local favorites, filterable by region with a map view.">
+<meta property="og:url" content="https://tks-big-island-top-10.pages.dev/">
+<meta property="og:image" content="https://tks-big-island-top-10.pages.dev/assets/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TK’s Big Island Top 10 over a Hāpuna Beach sunset">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TK’s Big Island Top 10">
+<meta name="twitter:description" content="Tom Karren’s curated Big Island list: beaches, poke, snorkel spots, bike routes, sunset missions, and local favorites, filterable by region with a map view.">
+<meta name="twitter:image" content="https://tks-big-island-top-10.pages.dev/assets/og-card.jpg">
 <style>
 :root {
   --lava:#ff4f1f;
@@ -251,6 +268,55 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
 @media(max-width:1000px) { .notes-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:800px) { .notes-grid { grid-template-columns:1fr; } }
 
+.toolbar { margin-bottom:12px }
+.view-link.alt { background:rgba(255,255,255,.07); color:var(--ink); font-weight:800 }
+.view-link:hover { text-decoration:none; filter:brightness(1.08) }
+.filter-wrap { max-width:1120px; margin:0 auto 22px; padding:0 22px; display:grid; grid-template-columns:minmax(0,1fr); gap:10px }
+.filter-row { display:flex; gap:10px; align-items:flex-start; min-width:0 }
+.filter-label { flex:0 0 64px; padding-top:10px; color:var(--accent); font-size:11px; font-weight:900; letter-spacing:.14em; text-transform:uppercase }
+.chips { display:flex; gap:8px; flex-wrap:wrap; min-width:0; max-width:100% }
+.chips button { padding:8px 12px; font-size:14px }
+.filter-status { color:var(--muted); font-size:14px; padding-left:74px }
+.filter-status button { padding:4px 10px; font-size:13px; margin-left:8px }
+.empty-msg { grid-column:1/-1; color:var(--muted); text-align:center; padding:30px; border:1px dashed var(--line); border-radius:24px }
+@media(max-width:800px) {
+  .filter-row { flex-direction:column; gap:6px }
+  .filter-label { flex:none; padding-top:0 }
+  .chips { flex-wrap:nowrap; overflow-x:auto; width:100%; padding-bottom:4px; -webkit-overflow-scrolling:touch; scrollbar-width:none }
+  .chips::-webkit-scrollbar { display:none }
+  .chips button { flex:0 0 auto }
+  .filter-status { padding-left:0 }
+}
+.card { scroll-margin-top:16px }
+.card:target, .card.flash { outline:2px solid var(--accent); outline-offset:3px }
+.share { position:absolute; left:auto; right:0; top:-2px; z-index:3; width:34px; height:34px; display:grid; place-items:center; border-radius:999px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.07); font-size:15px; text-decoration:none!important; }
+.share:hover { border-color:rgba(83,232,255,.55) }
+.share.copied::after { content:"Link copied"; position:absolute; right:40px; white-space:nowrap; background:var(--accent); color:#1b0903; font-size:12px; font-weight:900; padding:4px 8px; border-radius:999px }
+.card .num { right:70px }
+.card-body h2 { padding-right:40px }
+/* Keep the big corner number visible: reserve room for the number + share button so long titles/eyebrows wrap instead of covering it. */
+.card-body .eyebrow { padding-right:140px }
+.card-body h2 { padding-right:140px }
+.num { pointer-events:none; user-select:none }
+@media(max-width:480px){.num{font-size:60px;top:14px}}
+.route { margin:14px 0 4px }
+.route img { display:block; width:100%; height:auto; border-radius:17px; border:1px solid var(--line) }
+.route figcaption { color:var(--muted); font-size:13px; line-height:1.45; margin-top:8px }
+.route figcaption a { font-weight:800 }
+.safety { background:rgba(83,232,255,.09); border:1px solid rgba(83,232,255,.3); padding:12px 13px; border-radius:17px; color:#dff9ff; line-height:1.45; margin:14px 0; font-size:15px }
+.hero-tips { display:grid; gap:10px; margin-top:14px; padding-top:14px; border-top:1px solid var(--line); font-size:15px; line-height:1.45; color:#e6f1ef }
+.days { max-width:1120px; margin:0 auto 26px; padding:0 22px }
+.days-lede { color:var(--muted) }
+.days-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px }
+.day-card { border:1px solid rgba(255,255,255,.13); border-radius:24px; padding:18px; background:rgba(255,255,255,.055) }
+.day-card h3 { margin:0 0 10px; font-size:21px; letter-spacing:-.03em }
+.day-card ol { margin:0; padding-left:20px; line-height:1.55; color:#eaf4f0 }
+.day-card li { margin-bottom:6px }
+.ref { color:var(--muted); font-size:12px }
+.note-card.ocean { background:linear-gradient(150deg,rgba(0,185,214,.16),rgba(255,255,255,.04)); }
+.updated { font-size:13px }
+@media(max-width:1000px) { .days-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:800px) { .days-grid { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -264,14 +330,23 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
     <div class="hero-card">
       <b>How to use it:</b><br>
       Pick a region, stack 2–3 nearby stops, and don’t over-schedule. The Big Island rewards people who leave room for weather, whales, lava, and “wait, pull over.”
+      <div class="hero-tips">
+        <div><b>Spotty cell service:</b> North Kohala, South Kona, the volcano, and the mauna can go dead. Download the Big Island in Google Maps offline and save this page (or screenshot your stops) before you head out.</div>
+        <div><b>Ocean check:</b> <a href="https://hawaiibeachsafety.com/big-island" target="_blank" rel="noopener">Hawaii Beach Safety</a> · <a href="https://www.weather.gov/hfo/SRF" target="_blank" rel="noopener">NWS surf forecast</a></div>
+      </div>
     </div>
   </section>
-  <nav class="toolbar"><a class="view-link" href="map.html">Map view</a></nav>
-  <nav class="toolbar" id="filters"></nav>
+  <nav class="toolbar"><a class="view-link" href="map.html">Map view</a><a class="view-link alt" href="#sample-days">Sample days</a><a class="view-link alt" href="#notes">Island notes</a></nav>
+  <div class="filter-wrap">
+    <div class="filter-row"><span class="filter-label">Type</span><nav class="chips" id="filters" aria-label="Filter by type"></nav></div>
+    <div class="filter-row"><span class="filter-label">Region</span><nav class="chips" id="regions" aria-label="Filter by region"></nav></div>
+    <div class="filter-status" id="filter-status" aria-live="polite"></div>
+  </div>
   <main class="grid" id="cards">
-    <article class="card" data-category="Beach" data-tags="All|Beaches" data-photo-src="assets/photos/hapuna-sunset.jpg" data-photo-alt="Hāpuna Beach at sunset" data-photo-caption="Hāpuna at sunset — big sand, big sky, classic Kohala coast payoff.">
+    <article id="hapuna-mauna-kea-beach" data-region="kohala" class="card" data-category="Beach" data-tags="All|Beaches" data-photo-src="assets/photos/hapuna-sunset.jpg" data-photo-alt="Hāpuna Beach at sunset" data-photo-caption="Hāpuna at sunset — big sand, big sky, classic Kohala coast payoff.">
       <div class="num">1</div>
       <div class="card-body">
+        <a class="share" href="#hapuna-mauna-kea-beach" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Beach · Kohala Coast</div>
         <h2>Hāpuna &amp; Mauna Kea Beach</h2>
         <p>Big sandy beaches on massive bays. Hāpuna is a state park; Mauna Kea has limited public parking. A coastal trail connects them.</p>
@@ -279,9 +354,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Hapuna+Beach+State+Recreation+Area&amp;query_place_id=ChIJjVntyD2HU3kR-a3WstZ_gu8" target="_blank" rel="noopener">Hapuna Beach State Recreation Area · ★ 4.8</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Mauna+Kea+Beach&amp;query_place_id=ChIJnUiziIaHU3kR7NemKm6DTpA" target="_blank" rel="noopener">Mauna Kea Beach · ★ 4.7</a></div>
       </div>
     </article>
-    <article class="card" data-category="Restaurant" data-tags="All|Restaurants" data-photo-src="assets/photos/kawaihae-poke.jpg" data-photo-alt="Poke in Kawaihae" data-photo-caption="Kawaihae poke — skip the tourist bowl, eat the real stuff.">
+    <article id="poke-in-kawaihae-hale-ia-da" data-region="kohala" class="card" data-category="Restaurant" data-tags="All|Restaurants" data-photo-src="assets/photos/kawaihae-poke.jpg" data-photo-alt="Poke in Kawaihae" data-photo-caption="Kawaihae poke — skip the tourist bowl, eat the real stuff.">
       <div class="num">2</div>
       <div class="card-body">
+        <a class="share" href="#poke-in-kawaihae-hale-ia-da" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Restaurant · Kawaihae</div>
         <h2>Poke in Kawaihae — Hale Iʻa Da Fish House</h2>
         <p>Fresh fish caught and prepared in-house. This is the “skip the tourist poke bowl” stop.</p>
@@ -289,9 +365,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Hale+I%27a+Da+Fish+House&amp;query_place_id=ChIJXa0Lf-uAU3kRYrWdUuxu8cQ" target="_blank" rel="noopener">Hale I&#x27;a Da Fish House · ★ 4.8</a></div>
       </div>
     </article>
-    <article class="card" data-category="Snorkel / Ocean" data-tags="All|Snorkel &amp; Ocean">
+    <article id="concrete-beach-kawaihae-harbor" data-region="kohala" class="card" data-category="Snorkel / Ocean" data-tags="All|Snorkel &amp; Ocean">
       <div class="num">3</div>
       <div class="card-body">
+        <a class="share" href="#concrete-beach-kawaihae-harbor" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Snorkel / Ocean · Kawaihae</div>
         <h2>Concrete Beach / Kawaihae Harbor</h2>
         <p>Jump off the harbor piers and swim off the west side of the break. If you have an eFoil, this could be world-class riding.</p>
@@ -299,9 +376,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=South+Kawaihae+Small+Boat+Harbor&amp;query_place_id=ChIJZxSL_gaBU3kR7HKMVyDh7p0" target="_blank" rel="noopener">South Kawaihae Small Boat Harbor · ★ 5</a></div>
       </div>
     </article>
-    <article class="card" data-category="Adventure Loop" data-tags="All|Scenic / Chill" data-photo-src="assets/photos/pololu-valley.jpg" data-photo-alt="Pololū Valley lookout on the Big Island" data-photo-caption="Pololū Valley — big North Kohala views before the mandatory poke nachos stop.">
+    <article id="pololu-valley-food-truck-mahukona" data-region="kohala" class="card" data-category="Adventure Loop" data-tags="All|Scenic / Chill" data-photo-src="assets/photos/pololu-valley.jpg" data-photo-alt="Pololū Valley lookout on the Big Island" data-photo-caption="Pololū Valley — big North Kohala views before the mandatory poke nachos stop.">
       <div class="num">4</div>
       <div class="card-body">
+        <a class="share" href="#pololu-valley-food-truck-mahukona" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Adventure Loop · North Kohala</div>
         <h2>Pololū Valley + Food Truck + Mahukona</h2>
         <p>Hike Pololū Valley, then make the mandatory stop at Fresh Off the Grid — aka Poke Nachos — before heading to Mahukona for snorkel, swim, or chair-in-the-parking-lot ocean staring.</p>
@@ -309,29 +387,32 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Polol%C5%AB+Valley+Lookout&amp;query_place_id=ChIJi4omKrx7U3kRvo6rOh5slCg" target="_blank" rel="noopener">Pololū Valley Lookout · ★ 4.8</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=M%C4%81hukona+Beach+Park&amp;query_place_id=ChIJG-aQ052BVHkRxKH5VpFGnXo" target="_blank" rel="noopener">Māhukona Beach Park · ★ 4.6</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Fresh+Off+the+Grid%2C+Kohala.&amp;query_place_id=ChIJVQa9mpl7U3kR7nylsXIZcgU" target="_blank" rel="noopener">Fresh Off the Grid, Kohala. · ★ 4.8</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=M%C4%81hukona+Beach+Park+Cove&amp;query_place_id=ChIJNZhccQCBVHkRQAMp2T76-RQ" target="_blank" rel="noopener">Māhukona Beach Park Cove · ★ 5</a></div>
       </div>
     </article>
-    <article class="card" data-category="Beach" data-tags="All|Beaches|Snorkel &amp; Ocean" data-photo-src="assets/photos/a-bay.jpg" data-photo-alt="A-Bay at Waikoloa" data-photo-caption="A-Bay — paddle, swim, wander, then Lava Lava when the hunger math kicks in.">
+    <article id="swim-paddle-at-a-bay-lava" data-region="waikoloa" class="card" data-category="Beach" data-tags="All|Beaches|Snorkel &amp; Ocean|Restaurants" data-photo-src="assets/photos/a-bay.jpg" data-photo-alt="A-Bay at Waikoloa" data-photo-caption="A-Bay — paddle, swim, wander, then Lava Lava when the hunger math kicks in.">
       <div class="num">5</div>
       <div class="card-body">
+        <a class="share" href="#swim-paddle-at-a-bay-lava" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Beach · Waikoloa</div>
-        <h2>Swim &amp; Paddle at A-Bay</h2>
-        <p>Paddle, swim, find the secret eel spot, then hike north toward the Hilton to see dolphins. Lava Lava is great for lunch or sunset dinner.</p>
-        <div class="pro"><strong>TK pro tip:</strong> Best as a half-day: paddle first, Lava Lava later.</div>
-        <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Anaehoomalu+Bay&amp;query_place_id=ChIJ2UNFRJp3VHkRzEzDwhWRtkY" target="_blank" rel="noopener">Anaehoomalu Bay · ★ 4.9</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Lava+Lava+Beach+Club&amp;query_place_id=ChIJLV0YzpZ3VHkRrJxydNU8n4s" target="_blank" rel="noopener">Lava Lava Beach Club · ★ 4.4</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Dolphin+Quest+Hawaii&amp;query_place_id=ChIJGfxD1Ih3VHkRSjDRrFYZXpo" target="_blank" rel="noopener">Dolphin Quest Hawaii · ★ 4.3</a></div>
+        <h2>Swim &amp; Paddle at A-Bay + Lava Lava Beach Club</h2>
+        <p>Paddle, swim, find the secret eel spot, then hike north toward the Hilton to see the dolphins (see <a href="#hilton-waikoloa-village">#29</a>). Lava Lava Beach Club sits right on the sand: lunch, dinner, sunset, drinks, dessert, beach hangout — all in one place.</p>
+        <div class="pro"><strong>TK pro tip:</strong> Best as a half-day: paddle first, Lava Lava later. Virgin lava flow y’all. Go late and linger.</div>
+        <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Anaehoomalu+Bay&amp;query_place_id=ChIJ2UNFRJp3VHkRzEzDwhWRtkY" target="_blank" rel="noopener">Anaehoomalu Bay · ★ 4.9</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Lava+Lava+Beach+Club&amp;query_place_id=ChIJLV0YzpZ3VHkRrJxydNU8n4s" target="_blank" rel="noopener">Lava Lava Beach Club · ★ 4.4</a></div>
       </div>
     </article>
-    <article class="card" data-category="Manta Dive / Snorkel" data-tags="All|Snorkel &amp; Ocean|Operators &amp; Gear" data-photo-src="assets/photos/manta-snorkel.jpg" data-photo-alt="Night manta snorkel on the Big Island" data-photo-caption="Night manta snorkel — one of those Big Island experiences that actually lives up to the hype.">
+    <article id="night-manta-snorkel-dive" data-region="kona|kohala" class="card" data-category="Manta Dive / Snorkel" data-tags="All|Snorkel &amp; Ocean|Operators &amp; Gear" data-photo-src="assets/photos/manta-snorkel.jpg" data-photo-alt="Night manta snorkel on the Big Island" data-photo-caption="Night manta snorkel — one of those Big Island experiences that actually lives up to the hype.">
       <div class="num">6</div>
       <div class="card-body">
+        <a class="share" href="#night-manta-snorkel-dive" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Manta Dive / Snorkel · Kona</div>
         <h2>Night Manta Snorkel / Dive</h2>
         <p>A legit world-class experience: nighttime snorkel or dive with manta rays. Jack’s Diving Locker is a solid Kona option, and in recent years operators have also started running manta dives nearer Mauna Kea Beach.</p>
-        <div class="pro"><strong>TK pro tip:</strong> Check multiple operators for the best location that night: Mauna Kea-area options up north, or Honu Kona Divers for south/Kona options. Book ahead.</div>
+        <div class="pro"><strong>TK pro tip:</strong> Check multiple operators for the best location that night: Mauna Kea-area options up north, or Kona Honu Divers for south/Kona options. Book ahead.</div>
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Jack%27s+Diving+Locker&amp;query_place_id=ChIJ3W_5bf0OVHkRX9rGOXxlL8M" target="_blank" rel="noopener">Jack&#x27;s Diving Locker · ★ 4.8</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Kona+Honu+Divers&amp;query_place_id=ChIJLQl61_cOVHkR36hmpO5gnfU" target="_blank" rel="noopener">Kona Honu Divers · ★ 5</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Manta+Ray+Dives+of+Hawai%E2%80%98i&amp;query_place_id=ChIJAY-YUW0OVHkRugx6Q9EPx9U" target="_blank" rel="noopener">Manta Ray Dives of Hawai‘i · ★ 4.9</a></div>
       </div>
     </article>
-    <article class="card" data-category="Bike" data-tags="All|Biking">
+    <article id="bike-queen-k-to-kawaihae-and" data-region="kohala|waikoloa" class="card" data-category="Bike" data-tags="All|Biking">
       <div class="num">7</div>
       <div class="card-body">
+        <a class="share" href="#bike-queen-k-to-kawaihae-and" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Bike · Kohala / Queen K</div>
         <h2>Bike Queen K to Kawaihae and Hawi</h2>
         <p>Ride the back half of the Ironman course: ocean views, heat, wind, and climbs.</p>
@@ -339,9 +420,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kawaihae&amp;query_place_id=ChIJ2WeeRuqAU3kRzHGYEqTezJY" target="_blank" rel="noopener">Kawaihae</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Hawi&amp;query_place_id=ChIJwW8FHHN9U3kREKJ6zsM4sFg" target="_blank" rel="noopener">Hawi</a></div>
       </div>
     </article>
-    <article class="card" data-category="Bike" data-tags="All|Biking">
+    <article id="bike-to-waikoloa-village-and-beyond" data-region="waikoloa" class="card" data-category="Bike" data-tags="All|Biking">
       <div class="num">8</div>
       <div class="card-body">
+        <a class="share" href="#bike-to-waikoloa-village-and-beyond" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Bike · Waikoloa</div>
         <h2>Bike to Waikoloa Village and Beyond</h2>
         <p>Climb from the coast toward Waikoloa Village and keep going as far and high as your legs allow. Big views of four mountains and Maui.</p>
@@ -349,9 +431,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Waikoloa+Village&amp;query_place_id=ChIJrcU3uNyHU3kROiwYHoDF6Mw" target="_blank" rel="noopener">Waikoloa Village</a></div>
       </div>
     </article>
-    <article class="card" data-category="Snorkel / Ocean" data-tags="All|Snorkel &amp; Ocean">
+    <article id="swim-the-ironman-course-in-kona" data-region="kona" class="card" data-category="Snorkel / Ocean" data-tags="All|Snorkel &amp; Ocean">
       <div class="num">9</div>
       <div class="card-body">
+        <a class="share" href="#swim-the-ironman-course-in-kona" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Snorkel / Ocean · Kailua-Kona</div>
         <h2>Swim the Ironman Course in Kona Town</h2>
         <p>The Kona harbor is some of the clearest water around: bait balls, reef fish, and the classic Ironman swim line.</p>
@@ -359,29 +442,33 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kailua+Pier&amp;query_place_id=ChIJDcQoN_8OVHkRtcepbRwMGi0" target="_blank" rel="noopener">Kailua Pier · ★ 4.6</a></div>
       </div>
     </article>
-    <article class="card" data-category="Snorkel / Ocean" data-tags="All|Snorkel &amp; Ocean" data-photo-src="assets/photos/two-step.jpg" data-photo-alt="Two Step snorkel spot in South Kona" data-photo-caption="Two Step — South Kona fish tank. Respect the entry, exit, and surge.">
+    <article id="two-step-picnic-hookena-beach" data-region="southkona" class="card" data-category="Snorkel / Ocean" data-tags="All|Beaches|Snorkel &amp; Ocean" data-photo-src="assets/photos/two-step.jpg" data-photo-alt="Two Step snorkel spot in South Kona" data-photo-caption="Two Step — South Kona fish tank. Respect the entry, exit, and surge.">
       <div class="num">10</div>
       <div class="card-body">
+        <a class="share" href="#two-step-picnic-hookena-beach" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Snorkel / Ocean · South Kona</div>
-        <h2>Two Step + Picnic + Hoʻokena</h2>
-        <p>Two Step is a fish tank. Picnic behind the parking lot at the national park, then tag on Hoʻokena for black sand beach time.</p>
-        <div class="pro"><strong>TK pro tip:</strong> Respect the entry/exit and surge at Two Step.</div>
+        <h2>Two Step + Picnic + Hoʻokena Beach</h2>
+        <p>Two Step is a fish tank. Picnic behind the parking lot at the national park, then tag on Hoʻokena for black sand beach time — a more local feel and the perfect add-on to a South Kona day.</p>
+        <div class="pro"><strong>TK pro tip:</strong> Respect the entry/exit and surge at Two Step. At Hoʻokena, check ocean conditions; entries vary.</div>
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Honaunau+Bay&amp;query_place_id=ChIJz8neTLgBVHkRUZOs1UDHQi0" target="_blank" rel="noopener">Honaunau Bay · ★ 4.7</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Pu%27uhonua+O+Honaunau+National+Historical+Park&amp;query_place_id=ChIJ8Rta7MsBVHkRlOJC-rSP0aQ" target="_blank" rel="noopener">Pu&#x27;uhonua O Honaunau National Historical Park · ★ 4.7</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Ho%E2%80%98okena+Beach+Park&amp;query_place_id=ChIJvVuviouqVnkRGLko16_1cNc" target="_blank" rel="noopener">Ho‘okena Beach Park · ★ 4.7</a></div>
       </div>
     </article>
-    <article class="card" data-category="Mountain / Sunset" data-tags="All|Volcano &amp; Mountains|Scenic / Chill" data-photo-src="assets/photos/mauna-kea-sunset.jpg" data-photo-alt="Mauna Kea sunset" data-photo-caption="Mauna Kea sunset — bring warm clothes; this is not beach weather, captain obvious.">
+    <article id="mauna-kea-lookout-at-sunset" data-region="east" class="card" data-category="Mountain / Sunset" data-tags="All|Volcano &amp; Mountains|Scenic / Chill" data-photo-src="assets/photos/mauna-kea-sunset.jpg" data-photo-alt="Mauna Kea sunset" data-photo-caption="Mauna Kea sunset — bring warm clothes; this is not beach weather, captain obvious.">
       <div class="num">11</div>
       <div class="card-body">
+        <a class="share" href="#mauna-kea-lookout-at-sunset" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Mountain / Sunset · Mauna Kea</div>
         <h2>Mauna Kea Lookout at Sunset</h2>
         <p>Drive up, hike over, and watch the sun drop from way up high.</p>
         <div class="pro"><strong>TK pro tip:</strong> Bring warm clothes. It is not beach weather up there, captain obvious.</div>
+        <div class="safety"><strong>Altitude check:</strong> The Visitor Information Station (VIS) is at 9,200 ft and the summit is 13,796 ft. Hang at the VIS at least 30 minutes to acclimate. Above the VIS you need a real 4WD (check your rental contract). Don’t go above the VIS if you’re under 13, pregnant, have a heart or respiratory condition or high blood pressure, or went scuba diving in the last 24 hours. The summit closes to visitors 30 minutes after sunset. <a href="https://hilo.hawaii.edu/maunakea/visitor-information/public-safety" target="_blank" rel="noopener">Official Maunakea safety info</a></div>
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Maunakea+Visitor+Information+Station&amp;query_place_id=ChIJK4b_bAC_U3kR0eAjVpvOkJU" target="_blank" rel="noopener">Maunakea Visitor Information Station · ★ 4.6</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Mauna+Kea+Summit+Trail&amp;query_place_id=ChIJzYar_4O9U3kRg6zPOOAayPs" target="_blank" rel="noopener">Mauna Kea Summit Trail · ★ 5</a></div>
       </div>
     </article>
-    <article class="card" data-category="Boat / Ocean" data-tags="All|Snorkel &amp; Ocean|Operators &amp; Gear">
+    <article id="rent-a-boat-fish-snorkel-whales" data-region="kona" class="card" data-category="Boat / Ocean" data-tags="All|Snorkel &amp; Ocean|Operators &amp; Gear">
       <div class="num">12</div>
       <div class="card-body">
+        <a class="share" href="#rent-a-boat-fish-snorkel-whales" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Boat / Ocean · Kona Coast</div>
         <h2>Rent a Boat / Fish / Snorkel / Whales / Dolphins</h2>
         <p>Rent a boat or charter for fishing, snorkeling, whale watching, and dolphin watching. The likely bareboat/self-drive operator is Kona Boat Rentals out of Honokōhau Harbor.</p>
@@ -389,9 +476,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kona+Boat+Rentals&amp;query_place_id=ChIJcS4Z32wOVHkRaQeRhvS21T8" target="_blank" rel="noopener">Kona Boat Rentals · ★ 4.7</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Honokohau+Small+Boat+Harbor&amp;query_place_id=ChIJe9FcdRIOVHkRM3VTwwvrW8w" target="_blank" rel="noopener">Honokohau Small Boat Harbor · ★ 4.5</a></div>
       </div>
     </article>
-    <article class="card" data-category="Snorkel / Ocean" data-tags="All|Snorkel &amp; Ocean">
+    <article id="captain-cook-snorkel-or-kayak" data-region="southkona" class="card" data-category="Snorkel / Ocean" data-tags="All|Snorkel &amp; Ocean">
       <div class="num">13</div>
       <div class="card-body">
+        <a class="share" href="#captain-cook-snorkel-or-kayak" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Snorkel / Ocean · Kealakekua Bay</div>
         <h2>Captain Cook Snorkel or Kayak</h2>
         <p>Classic Big Island snorkel/kayak mission with clear water and a big payoff.</p>
@@ -399,9 +487,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Captain+James+Cook+Monument&amp;query_place_id=ChIJC3psrUgBVHkRpxKx4sl0lAk" target="_blank" rel="noopener">Captain James Cook Monument · ★ 4.6</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Kealakekua+Bay+State+Historical+Park&amp;query_place_id=ChIJpVGNSUgBVHkRQIEYdCKjPZU" target="_blank" rel="noopener">Kealakekua Bay State Historical Park · ★ 4.7</a></div>
       </div>
     </article>
-    <article class="card" data-category="Volcano" data-tags="All|Volcano &amp; Mountains|Scenic / Chill" data-photo-src="assets/photos/volcano.jpg" data-photo-alt="Volcano glow at Hawaiʻi Volcanoes" data-photo-caption="Volcano glow — worth the late-night mission when it’s going blast-o.">
+    <article id="volcano" data-region="east" class="card" data-category="Volcano" data-tags="All|Volcano &amp; Mountains|Scenic / Chill" data-photo-src="assets/photos/volcano.jpg" data-photo-alt="Volcano glow at Hawaiʻi Volcanoes" data-photo-caption="Volcano glow — worth the late-night mission when it’s going blast-o.">
       <div class="num">14</div>
       <div class="card-body">
+        <a class="share" href="#volcano" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Volcano · Hawaiʻi Volcanoes</div>
         <h2>Volcano</h2>
         <p>Watch USGS and YouTube channels for eruption episodes. When it looks like it’s going blast-o, go — even middle of da night.</p>
@@ -409,19 +498,32 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.youtube.com/live/gXKuUyKt8mc?si=0aBmOCvlja-fDcbX" target="_blank" rel="noopener">USGS Kīlauea live stream</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Hawai%CA%BBi+Volcanoes+National+Park&amp;query_place_id=ChIJscm5wLZhUXkRJq6EPCZ7Wz4" target="_blank" rel="noopener">Hawaiʻi Volcanoes National Park · ★ 4.8</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=K%C4%ABlauea&amp;query_place_id=ChIJDX4xugraU3kRmxswh_ktWiA" target="_blank" rel="noopener">Kīlauea · ★ 4.4</a></div>
       </div>
     </article>
-    <article class="card" data-category="Sweet Treat" data-tags="All|Restaurants">
+    <article id="obisic-original-big-island-shave-ice" data-region="waikoloa" class="card" data-category="Sweet Treat" data-tags="All|Restaurants">
       <div class="num">15</div>
       <div class="card-body">
-        <div class="eyebrow">Sweet Treat · Kona</div>
-        <h2>Obisic Shave Ice</h2>
+        <a class="share" href="#obisic-original-big-island-shave-ice" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
+        <div class="eyebrow">Sweet Treat · Waikoloa (Kings’ Shops)</div>
+        <h2>OBISIC — Original Big Island Shave Ice Co.</h2>
         <p>Real-fruit shave ice creations with fun toppings and mac nut ice cream in the middle.</p>
-        <div class="pro"><strong>TK pro tip:</strong> Reported hours: 11:30 AM–6:30 PM. Verify before driving.</div>
+        <div class="pro"><strong>TK pro tip:</strong> Reported hours: 11:30 AM–6:30 PM Tuesday–Sunday, closed Mondays. Verify before driving. Easy add-on to a Kings’ Shops stop.</div>
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Original+Big+Island+Shave+Ice+Co.&amp;query_place_id=ChIJAV4PiZt3VHkRSQmdGPrkLb0" target="_blank" rel="noopener">Original Big Island Shave Ice Co. · ★ 4.6</a></div>
       </div>
     </article>
-    <article class="card" data-category="Restaurant" data-tags="All|Restaurants">
+    <article id="south-kona-grindz" data-region="southkona" class="card" data-category="Restaurant" data-tags="All|Restaurants">
       <div class="num">16</div>
       <div class="card-body">
+        <a class="share" href="#south-kona-grindz" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
+        <div class="eyebrow">Restaurant · South Kona</div>
+        <h2>South Kona Grindz</h2>
+        <p>Fish and chips, grilled ono, and proper local plate energy.</p>
+        <div class="pro"><strong>TK pro tip:</strong> The grilled ono is da bomb.</div>
+        <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=South+Kona+Grindz&amp;query_place_id=ChIJeReMU_MAVHkRBi-TbTCHbhA" target="_blank" rel="noopener">South Kona Grindz · ★ 4.6</a></div>
+      </div>
+    </article>
+    <article id="cafe-pesto-hilo" data-region="east" class="card" data-category="Restaurant" data-tags="All|Restaurants">
+      <div class="num">17</div>
+      <div class="card-body">
+        <a class="share" href="#cafe-pesto-hilo" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Restaurant · Hilo</div>
         <h2>Cafe Pesto — Hilo</h2>
         <p>A sit-down Hilo restaurant with farm-to-table foodie vibes — a good east-side meal when you want something more polished than a quick plate lunch.</p>
@@ -429,19 +531,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Cafe+Pesto+Hilo+Bay&amp;query_place_id=ChIJ1fgg61dLUnkRfeJrovG6W8M" target="_blank" rel="noopener">Cafe Pesto Hilo Bay · ★ 4.5</a></div>
       </div>
     </article>
-    <article class="card" data-category="Restaurant" data-tags="All|Restaurants">
-      <div class="num">17</div>
-      <div class="card-body">
-        <div class="eyebrow">Restaurant · Waikoloa</div>
-        <h2>Lava Lava Beach Club</h2>
-        <p>Lunch, dinner, sunset, drinks, dessert, beach hangout — all in one place.</p>
-        <div class="pro"><strong>TK pro tip:</strong> Virgin lava flow y’all. Go late and linger.</div>
-        <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Lava+Lava+Beach+Club&amp;query_place_id=ChIJLV0YzpZ3VHkRrJxydNU8n4s" target="_blank" rel="noopener">Lava Lava Beach Club · ★ 4.4</a></div>
-      </div>
-    </article>
-    <article class="card" data-category="Snorkel / Ocean" data-tags="All|Snorkel &amp; Ocean">
+    <article id="dog-beach-kohanaiki" data-region="kona" class="card" data-category="Snorkel / Ocean" data-tags="All|Snorkel &amp; Ocean">
       <div class="num">18</div>
       <div class="card-body">
+        <a class="share" href="#dog-beach-kohanaiki" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Snorkel / Ocean · Kona</div>
         <h2>Dog Beach / Kohanaiki</h2>
         <p>Snorkel at Dog Beach — but yes, beware the huge shark. Tom takes a poking stick or spear gun, for reals.</p>
@@ -449,19 +542,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kohanaiki+Beach+Park&amp;query_place_id=ChIJ4-C3Q-wNVHkRt3W0N-83awo" target="_blank" rel="noopener">Kohanaiki Beach Park · ★ 4.7</a></div>
       </div>
     </article>
-    <article class="card" data-category="Beach" data-tags="All|Beaches|Snorkel &amp; Ocean">
+    <article id="balsimos-pizza-smash-daddys-808" data-region="waikoloa" class="card" data-category="Restaurant" data-tags="All|Restaurants">
       <div class="num">19</div>
       <div class="card-body">
-        <div class="eyebrow">Beach · South Kona</div>
-        <h2>Hoʻokena Beach</h2>
-        <p>Black sand beach with a more local feel and a good add-on to South Kona days.</p>
-        <div class="pro"><strong>TK pro tip:</strong> Check ocean conditions; entries vary.</div>
-        <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ho%E2%80%98okena+Beach+Park&amp;query_place_id=ChIJvVuviouqVnkRGLko16_1cNc" target="_blank" rel="noopener">Ho‘okena Beach Park · ★ 4.7</a></div>
-      </div>
-    </article>
-    <article class="card" data-category="Restaurant" data-tags="All|Restaurants">
-      <div class="num">20</div>
-      <div class="card-body">
+        <a class="share" href="#balsimos-pizza-smash-daddys-808" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Restaurant · Waikoloa</div>
         <h2>Balsimo’s Pizza + Smash Daddy’s 808</h2>
         <p>Pizza and burgers in Waikoloa — easy crowd-pleasers after beach or bike time.</p>
@@ -469,9 +553,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Balsimo%27s+Pizza&amp;query_place_id=ChIJbU7eBgCHU3kRJWIxN0n2Q-U" target="_blank" rel="noopener">Balsimo&#x27;s Pizza · ★ 4.8</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Smash+Daddy%27s+808&amp;query_place_id=ChIJBble9OuHU3kR6woV-6ovRZE" target="_blank" rel="noopener">Smash Daddy&#x27;s 808 · ★ 4.7</a></div>
       </div>
     </article>
-    <article class="card" data-category="Sweet Treat" data-tags="All|Restaurants">
-      <div class="num">21</div>
+    <article id="tropical-dreams-mac-nut-ice-cream" data-region="island" class="card" data-category="Sweet Treat" data-tags="All|Restaurants">
+      <div class="num">20</div>
       <div class="card-body">
+        <a class="share" href="#tropical-dreams-mac-nut-ice-cream" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Sweet Treat · Big Island</div>
         <h2>Tropical Dreams Mac Nut Ice Cream</h2>
         <p>Find Tropical Dreams mac nut ice cream. Good grindz.</p>
@@ -479,9 +564,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tropical+Dreams+Ice+Cream&amp;query_place_id=ChIJ0xNQAgCDU3kRAg7Miqxp_hM" target="_blank" rel="noopener">Tropical Dreams Ice Cream · ★ 5</a></div>
       </div>
     </article>
-    <article class="card" data-category="Restaurant" data-tags="All|Restaurants">
-      <div class="num">22</div>
+    <article id="matsuyama-food-fuel" data-region="kona" class="card" data-category="Restaurant" data-tags="All|Restaurants">
+      <div class="num">21</div>
       <div class="card-body">
+        <a class="share" href="#matsuyama-food-fuel" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Restaurant · Kona</div>
         <h2>Matsuyama Food &amp; Fuel</h2>
         <p>Food, gas, musubi — the practical local stop that earns its spot.</p>
@@ -489,9 +575,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Matsuyama+food+and+fuel&amp;query_place_id=ChIJl01J_3QNVHkR7WR8F0jSV4A" target="_blank" rel="noopener">Matsuyama food and fuel · ★ 4.5</a></div>
       </div>
     </article>
-    <article class="card" data-category="Shopping" data-tags="All|Shopping &amp; Resorts">
-      <div class="num">23</div>
+    <article id="kings-shops-queens-marketplace" data-region="waikoloa" class="card" data-category="Shopping" data-tags="All|Shopping &amp; Resorts">
+      <div class="num">22</div>
       <div class="card-body">
+        <a class="share" href="#kings-shops-queens-marketplace" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Shopping · Waikoloa</div>
         <h2>King’s Shops &amp; Queen’s Marketplace</h2>
         <p>Low-effort Waikoloa shopping stop: buy T-shirts, Crocs, beach stuff, souvenirs — whatever floats your canoe.</p>
@@ -499,9 +586,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kings%27+Shops&amp;query_place_id=ChIJiXTY-pJ3VHkRC50mjs8WvbI" target="_blank" rel="noopener">Kings&#x27; Shops · ★ 4.2</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Queens%27+Marketplace&amp;query_place_id=ChIJbzfIU5N3VHkRV_GUhJ4DiGU" target="_blank" rel="noopener">Queens&#x27; Marketplace · ★ 4.4</a></div>
       </div>
     </article>
-    <article class="card" data-category="Restaurant" data-tags="All|Restaurants">
-      <div class="num">24</div>
+    <article id="tommy-bahama-restaurant-at-mauna-lani" data-region="waikoloa" class="card" data-category="Restaurant" data-tags="All|Restaurants">
+      <div class="num">23</div>
       <div class="card-body">
+        <a class="share" href="#tommy-bahama-restaurant-at-mauna-lani" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Restaurant · Mauna Lani</div>
         <h2>Tommy Bahama Restaurant at Mauna Lani</h2>
         <p>Polished island dinner/lunch spot at the Mauna Lani shops. Good food, easy atmosphere, and reliable for visitors who want nice without going full resort formal.</p>
@@ -509,9 +597,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tommy+Bahama+Restaurant+%26+Bar&amp;query_place_id=ChIJCzNDd3-CU3kRIQe3nUGOtAs" target="_blank" rel="noopener">Tommy Bahama Restaurant &amp; Bar · ★ 4.5</a></div>
       </div>
     </article>
-    <article class="card" data-category="Beach" data-tags="All|Beaches|Snorkel &amp; Ocean">
-      <div class="num">25</div>
+    <article id="pine-trees-nene-beach-pine-tree" data-region="kona" class="card" data-category="Beach" data-tags="All|Beaches|Snorkel &amp; Ocean">
+      <div class="num">24</div>
       <div class="card-body">
+        <a class="share" href="#pine-trees-nene-beach-pine-tree" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Beach · Kona</div>
         <h2>Pine Trees / Nēnē Beach + Pine Tree Cafe</h2>
         <p>We call it Nēnē Beach. A classic Kona beach/surf hang with lava-rock shoreline, sand pockets, and a more local feel than the resort beaches.</p>
@@ -519,9 +608,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Pine+Trees+Surfing+Beach&amp;query_place_id=ChIJSRrRQvgNVHkRc8fB4B8bOkA" target="_blank" rel="noopener">Pine Trees Surfing Beach · ★ 4.6</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Pine+Tree+Cafe&amp;query_place_id=ChIJtdRqX-kNVHkRaJI8PPiCICU" target="_blank" rel="noopener">Pine Tree Cafe · ★ 4.4</a></div>
       </div>
     </article>
-    <article class="card" data-category="Beach" data-tags="All|Beaches|Scenic / Chill">
-      <div class="num">26</div>
+    <article id="holoholokai-beach-park" data-region="waikoloa" class="card" data-category="Beach" data-tags="All|Beaches|Scenic / Chill">
+      <div class="num">25</div>
       <div class="card-body">
+        <a class="share" href="#holoholokai-beach-park" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Beach · Mauna Lani / Puakō</div>
         <h2>Holoholokai Beach Park</h2>
         <p>An amazing spot to park a chair in some shade, wander the trails toward Puakō, or just settle in and watch the sunset.</p>
@@ -529,9 +619,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Holoholokai+Beach+Park&amp;query_place_id=ChIJ1VJj8XZ4VHkRC44nQ4L0Xh0" target="_blank" rel="noopener">Holoholokai Beach Park · ★ 4.7</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Puak%C5%8D+Petroglyph+Park&amp;query_place_id=ChIJxe0SRw54VHkRJczqPdajFMo" target="_blank" rel="noopener">Puakō Petroglyph Park · ★ 4.4</a></div>
       </div>
     </article>
-    <article class="card" data-category="Dive Shop" data-tags="All|Snorkel &amp; Ocean|Operators &amp; Gear">
-      <div class="num">27</div>
+    <article id="kohala-divers" data-region="kohala" class="card" data-category="Dive Shop" data-tags="All|Snorkel &amp; Ocean|Operators &amp; Gear">
+      <div class="num">26</div>
       <div class="card-body">
+        <a class="share" href="#kohala-divers" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Dive Shop · Kawaihae / North Island</div>
         <h2>Kohala Divers</h2>
         <p>Great dive/snorkel shop for north island adventures. Good stop when you’re aiming at Kawaihae, Mahukona, Kohala coast dives, or need gear/advice before getting wet.</p>
@@ -539,9 +630,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kohala+Divers&amp;query_place_id=ChIJ92TqfeuAU3kRHyGl-ZvghRw" target="_blank" rel="noopener">Kohala Divers · ★ 4.9</a></div>
       </div>
     </article>
-    <article class="card" data-category="Restaurant" data-tags="All|Restaurants">
-      <div class="num">28</div>
+    <article id="gills-lanai" data-region="kohala" class="card" data-category="Restaurant" data-tags="All|Restaurants">
+      <div class="num">27</div>
       <div class="card-body">
+        <a class="share" href="#gills-lanai" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Restaurant · North Kohala / Kapaʻau</div>
         <h2>Gill’s Lanai</h2>
         <p>Gill’s is relaxing vibes: a mellow North Kohala food stop when you want to slow down, sit outside, and let the day breathe a little.</p>
@@ -549,9 +641,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Gill%27s+Lanai&amp;query_place_id=ChIJa4mRmfh8U3kRzo2e5D8hmag" target="_blank" rel="noopener">Gill&#x27;s Lanai · ★ 4.9</a></div>
       </div>
     </article>
-    <article class="card" data-category="Restaurant" data-tags="All|Restaurants">
-      <div class="num">29</div>
+    <article id="willies-hot-chicken" data-region="kona" class="card" data-category="Restaurant" data-tags="All|Restaurants">
+      <div class="num">28</div>
       <div class="card-body">
+        <a class="share" href="#willies-hot-chicken" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Restaurant · Kona</div>
         <h2>Willie’s Hot Chicken</h2>
         <p>Hot chicken in Kona with the proper slogan: giving you the bird. Casual, spicy, satisfying, and a good mainland-craving fix after too much responsible beach behavior.</p>
@@ -559,9 +652,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Willie%27s+Hot+Chicken&amp;query_place_id=ChIJfYq9hNYPVHkRPBWiblxh87M" target="_blank" rel="noopener">Willie&#x27;s Hot Chicken · ★ 4.4</a></div>
       </div>
     </article>
-    <article class="card" data-category="Resort Stop" data-tags="All|Beaches|Shopping &amp; Resorts">
-      <div class="num">30</div>
+    <article id="hilton-waikoloa-village" data-region="waikoloa" class="card" data-category="Resort Stop" data-tags="All|Beaches|Shopping &amp; Resorts">
+      <div class="num">29</div>
       <div class="card-body">
+        <a class="share" href="#hilton-waikoloa-village" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Resort Stop · Waikoloa</div>
         <h2>Hilton Waikoloa Village</h2>
         <p>Huge resort stop with a super pool setup, an amazing lagoon, and Hawaii Dolphin Quest. It’s worth wandering through even if you’re not staying there.</p>
@@ -569,9 +663,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Hilton+Waikoloa+Village&amp;query_place_id=ChIJxZ2pxo53VHkRNqPqqSPHzmU" target="_blank" rel="noopener">Hilton Waikoloa Village · ★ 4.1</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Dolphin+Quest+Hawaii&amp;query_place_id=ChIJGfxD1Ih3VHkRSjDRrFYZXpo" target="_blank" rel="noopener">Dolphin Quest Hawaii · ★ 4.3</a></div>
       </div>
     </article>
-    <article class="card" data-category="Marine Life" data-tags="All|Snorkel &amp; Ocean|Scenic / Chill|Operators &amp; Gear">
-      <div class="num">31</div>
+    <article id="octopus-seahorse-experiences" data-region="kona" class="card" data-category="Marine Life" data-tags="All|Snorkel &amp; Ocean|Scenic / Chill|Operators &amp; Gear">
+      <div class="num">30</div>
       <div class="card-body">
+        <a class="share" href="#octopus-seahorse-experiences" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Marine Life · Kona / HOST Park</div>
         <h2>Octopus &amp; Seahorse Experiences</h2>
         <p>Two nerdy-but-cool Kona marine-life stops: Kanaloa Octopus Farm for interactive octopus time and Ocean Rider Seahorse Farm for the seahorse tour. Very Big Island: weird, educational, memorable.</p>
@@ -579,9 +674,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Hawaii+Ocean+Science+%26+Technology+Park&amp;query_place_id=ChIJi5Vylu0NVHkR8ujQcvPXn0g" target="_blank" rel="noopener">Kanaloa Octopus Farm · ★ 4.4</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Ocean+Rider+Inc&amp;query_place_id=ChIJX9T9I2YOVHkRsELwz0PtHDc" target="_blank" rel="noopener">Ocean Rider Inc · ★ 4.5</a></div>
       </div>
     </article>
-    <article class="card" data-category="Restaurant" data-tags="All|Restaurants">
-      <div class="num">32</div>
+    <article id="the-fish-and-the-hog" data-region="hamakua" class="card" data-category="Restaurant" data-tags="All|Restaurants">
+      <div class="num">31</div>
       <div class="card-body">
+        <a class="share" href="#the-fish-and-the-hog" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Restaurant · Waimea</div>
         <h2>The Fish and The Hog</h2>
         <p>Waimea sit-down comfort-food stop with BBQ, seafood, burgers, and big “yes, everyone can find something” energy.</p>
@@ -589,9 +685,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Fish+And+The+Hog&amp;query_place_id=ChIJP9WmByCdU3kRT_GTCpHlGEI" target="_blank" rel="noopener">The Fish And The Hog · ★ 4.7</a></div>
       </div>
     </article>
-    <article class="card" data-category="Beach" data-tags="All|Beaches|Snorkel &amp; Ocean|Scenic / Chill">
-      <div class="num">33</div>
+    <article id="beach-69-49-black-sand-beach" data-region="waikoloa" class="card" data-category="Beach" data-tags="All|Beaches|Snorkel &amp; Ocean|Scenic / Chill">
+      <div class="num">32</div>
       <div class="card-body">
+        <a class="share" href="#beach-69-49-black-sand-beach" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Beach · Kohala Coast / Waikoloa</div>
         <h2>Beach 69 &amp; 49 Black Sand Beach</h2>
         <p>Two west-side beach classics: Beach 69 / Waialea for shade, sand, snorkel, and casual hanging; 49 Black Sand for a more tucked-away black-sand Waikoloa beach stop.</p>
@@ -599,9 +696,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Waialea+Beach&amp;query_place_id=ChIJfwkBpROHU3kRg03Vf9M5nns" target="_blank" rel="noopener">Waialea Beach · ★ 4.6</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=49+Black+Sand+Beach&amp;query_place_id=ChIJh5Z63CF4VHkRb1SHtVhBHsg" target="_blank" rel="noopener">49 Black Sand Beach · ★ 4.5</a></div>
       </div>
     </article>
-    <article class="card" data-category="Scenic Lookout" data-tags="All|Scenic / Chill|Volcano &amp; Mountains">
-      <div class="num">34</div>
+    <article id="waipio-valley-lookout" data-region="hamakua" class="card" data-category="Scenic Lookout" data-tags="All|Scenic / Chill|Volcano &amp; Mountains">
+      <div class="num">33</div>
       <div class="card-body">
+        <a class="share" href="#waipio-valley-lookout" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Scenic Lookout · Hāmākua Coast</div>
         <h2>Waipiʻo Valley Lookout</h2>
         <p>A surreal drive-and-stop lookout over Waipiʻo Valley: big cliffs, deep green valley, ocean beyond, and those unmistakable old-Hawaiʻi vibes.</p>
@@ -609,9 +707,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Waipio+Valley+Lookout&amp;query_place_id=ChIJFf3Ko492U3kR3dABc5Z-9qo" target="_blank" rel="noopener">Waipio Valley Lookout · ★ 4.7</a></div>
       </div>
     </article>
-    <article class="card" data-category="Restaurant" data-tags="All|Restaurants">
-      <div class="num">35</div>
+    <article id="ikkyu-ramen-waikoloa" data-region="waikoloa" class="card" data-category="Restaurant" data-tags="All|Restaurants">
+      <div class="num">34</div>
       <div class="card-body">
+        <a class="share" href="#ikkyu-ramen-waikoloa" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Restaurant · Waikoloa Village</div>
         <h2>Ikkyu Ramen — Waikoloa</h2>
         <p>Waikoloa ramen stop with big bowls and combo plates — easy to share when the group wants something warm, fast, and not another burger.</p>
@@ -619,9 +718,10 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ikkyu+Ramen+-+Waikoloa&amp;query_place_id=ChIJ7XJ3DyOGU3kRPwrj2NEy9ZQ" target="_blank" rel="noopener">Ikkyu Ramen - Waikoloa · ★ 4.6</a></div>
       </div>
     </article>
-    <article class="card" data-category="Beach" data-tags="All|Beaches|Snorkel &amp; Ocean|Scenic / Chill" data-photo-src="assets/photos/kua-bay.jpg" data-photo-alt="Kua Bay clear water and sand" data-photo-caption="Kua Bay / Maniniʻōwali — clear water, soft sand, and yes, watch the shorebreak.">
-      <div class="num">36</div>
+    <article id="kua-bay-maniniowali-beach" data-region="kona" class="card" data-category="Beach" data-tags="All|Beaches|Snorkel &amp; Ocean|Scenic / Chill" data-photo-src="assets/photos/kua-bay.jpg" data-photo-alt="Kua Bay clear water and sand" data-photo-caption="Kua Bay / Maniniʻōwali — clear water, soft sand, and yes, watch the shorebreak.">
+      <div class="num">35</div>
       <div class="card-body">
+        <a class="share" href="#kua-bay-maniniowali-beach" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
         <div class="eyebrow">Beach · Kona Coast</div>
         <h2>Kua Bay / Maniniʻōwali Beach</h2>
         <p>Soft sand, clear water, and usually plenty of people — Kua Bay is popular for a reason. Use the stairs for the left side of the beach, or carefully scramble down the lava for the right side.</p>
@@ -629,7 +729,77 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
         <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Manini%CA%BB%C5%8Dwali+Beach+Kua+Bay" target="_blank" rel="noopener">Maniniʻōwali Beach (Kua Bay) · ★ 4.8</a></div>
       </div>
     </article>
+    <article id="makalawena-beach" data-region="kona" class="card" data-category="Beach" data-tags="All|Beaches|Scenic / Chill">
+      <div class="num">36</div>
+      <div class="card-body">
+        <a class="share" href="#makalawena-beach" data-share title="Copy a link to this stop" aria-label="Copy a link to this stop">&#128279;</a>
+        <div class="eyebrow">Beach · Kona Coast</div>
+        <h2>Makalawena Beach</h2>
+        <p>A remote white-sand beach in Kekaha Kai State Park, south of Kua Bay. You earn it: either a rough 4WD lava road from the north or a hike in from Mahaiʻula to the south. Worth it for the quiet sand, and having your own car there for gear and food is great.</p>
+        <div class="pro"><strong>TK pro tip:</strong> The north 4WD road (turnoff between Hwy 19 mile markers 88 and 89) is about 1.6 miles of ʻaʻā lava with ledges up to about 12 inches, and it’s still as rough as ever. Stock Jeep Rubicons make it; a basic open-diff Toyota Tacoma struggles. Tom drove one in once, and it was super bad.</div>
+        <div class="safety"><strong>Hiking in:</strong> From the Mahaiʻula lot (Kekaha Kai State Park) it’s about 1.5 miles each way, with a lot of soft sand plus a long exposed lava section, so it’s a grind for its length. There are no restrooms until you’re back at Mahaiʻula. Winter surf can be rough; the cove at the north end is the calmest.</div>
+        <figure class="route">
+          <a href="assets/routes/makalawena_route.png" target="_blank" rel="noopener"><img src="assets/routes/makalawena_route.png" width="1000" height="800" loading="lazy" decoding="async" alt="Map of the Makalawena hike: Mahaiʻula trailhead (green) north past Mahaiula Bay and Kawili Point to Makalawena Beach (blue)"></a>
+          <figcaption>Tom’s walk, Dec 2026: 1.48 mi each way (2.91 mi round trip on Strava, 2.89 mi in the GPX), about 40 minutes each way, 1:16 moving time, 230 ft of climbing. <a href="assets/routes/makalawena-hike.gpx" download>Download GPX</a> · <a href="https://www.strava.com/activities/21291776590" target="_blank" rel="noopener">View on Strava</a> · tap the map to open it full size.</figcaption>
+        </figure>
+        <div class="places"><a href="https://www.google.com/maps/search/?api=1&amp;query=Makalawena+Beach" target="_blank" rel="noopener">Makalawena Beach · ★ 4.7</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Mahaiula+Beach+Kekaha+Kai+State+Park" target="_blank" rel="noopener">Mahaiʻula trailhead (Kekaha Kai State Park)</a></div>
+      </div>
+    </article>
   </main>
+  <section class="days" id="sample-days">
+    <div class="notes-shell">
+      <div class="kicker">Sample days</div>
+      <h2>Stack nearby stops. Leave room for “wait, pull over.”</h2>
+      <p class="days-lede">Suggestions, not a contract. Every stop below is already on the list; tap one to jump to it.</p>
+      <div class="days-grid">
+        <div class="day-card">
+          <h3>North Kohala day</h3>
+          <ol>
+            <li>Morning: <a href="#pololu-valley-food-truck-mahukona">Pololū Valley hike, then Poke Nachos, then Mahukona</a> <span class="ref">#4</span></li>
+            <li>Slow lunch alternative: <a href="#gills-lanai">Gill’s Lanai</a> <span class="ref">#27</span></li>
+            <li>Afternoon: grab poke at <a href="#poke-in-kawaihae-hale-ia-da">Hale Iʻa Da Fish House</a> <span class="ref">#2</span> and swim at <a href="#concrete-beach-kawaihae-harbor">Concrete Beach</a> <span class="ref">#3</span></li>
+            <li>Sunset: <a href="#hapuna-mauna-kea-beach">Hāpuna</a> <span class="ref">#1</span></li>
+          </ol>
+        </div>
+        <div class="day-card">
+          <h3>Waikoloa beach day</h3>
+          <ol>
+            <li>Morning: <a href="#swim-paddle-at-a-bay-lava">Paddle A-Bay</a> <span class="ref">#5</span>, then walk north to the <a href="#hilton-waikoloa-village">Hilton dolphins</a> <span class="ref">#29</span></li>
+            <li>Shade + snacks: <a href="#kings-shops-queens-marketplace">Kings’ Shops</a> <span class="ref">#22</span> and <a href="#obisic-original-big-island-shave-ice">OBISIC shave ice</a> <span class="ref">#15</span></li>
+            <li>Afternoon: <a href="#beach-69-49-black-sand-beach">Beach 69</a> <span class="ref">#32</span></li>
+            <li>Sunset: <a href="#holoholokai-beach-park">Holoholokai</a> <span class="ref">#25</span> or back to Lava Lava (<a href="#swim-paddle-at-a-bay-lava">#5</a>)</li>
+          </ol>
+        </div>
+        <div class="day-card">
+          <h3>Kona water day</h3>
+          <ol>
+            <li>Morning: <a href="#swim-the-ironman-course-in-kona">Swim the Ironman course</a> <span class="ref">#9</span></li>
+            <li>Midday: <a href="#octopus-seahorse-experiences">Octopus &amp; seahorse farms</a> <span class="ref">#30</span> (book ahead)</li>
+            <li>Late lunch: <a href="#willies-hot-chicken">Willie’s Hot Chicken</a> <span class="ref">#28</span></li>
+            <li>Night: <a href="#night-manta-snorkel-dive">Manta snorkel / dive</a> <span class="ref">#6</span>. No Mauna Kea within 24 hours of scuba.</li>
+          </ol>
+        </div>
+        <div class="day-card">
+          <h3>South Kona day</h3>
+          <ol>
+            <li>Fuel up: musubi at <a href="#matsuyama-food-fuel">Matsuyama</a> <span class="ref">#21</span></li>
+            <li>Morning: <a href="#two-step-picnic-hookena-beach">Two Step, picnic, Hoʻokena</a> <span class="ref">#10</span></li>
+            <li>Or: <a href="#captain-cook-snorkel-or-kayak">Captain Cook kayak / snorkel</a> <span class="ref">#13</span></li>
+            <li>Lunch: grilled ono at <a href="#south-kona-grindz">South Kona Grindz</a> <span class="ref">#16</span></li>
+          </ol>
+        </div>
+        <div class="day-card">
+          <h3>Hilo + Volcano day</h3>
+          <ol>
+            <li>Check eruption status first: <a href="#volcano">Volcano</a> <span class="ref">#14</span></li>
+            <li>Sit-down meal: <a href="#cafe-pesto-hilo">Cafe Pesto</a> <span class="ref">#17</span></li>
+            <li>Stay for the glow after dark if it’s going.</li>
+            <li>Mauna Kea sunset (<a href="#mauna-kea-lookout-at-sunset">#11</a>) is its own mission. Don’t try to cram both.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="island-notes" id="notes">
     <div class="notes-shell">
       <div class="kicker">Island notes</div>
@@ -637,15 +807,15 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
       <div class="notes-grid">
         <div class="note-card mauna">
           <h3>Learn the mountains</h3>
-          <p>Big Island has amazing mountain views: Mauna Lani, Mauna Kea, Mauna Loa, and Hualālai. Take time to notice them, understand which ones are which, and enjoy trying to figure out how they are everywhere.</p>
+          <p>Big Island has amazing mountain views: Kohala, Mauna Kea, Mauna Loa, and Hualālai. Take time to notice them, understand which ones are which, and enjoy trying to figure out how they are everywhere.</p>
         </div>
         <div class="note-card maui">
           <h3>Keep checking Maui</h3>
           <p>Make sure to look at Maui all the time. You can see it from so many places. Best views of Maui are from the Big Island.</p>
         </div>
-        <div class="note-card mahukona">
-          <h3>Mahukona mood</h3>
-          <p>Good snorkel on calm days, or just look at ocean. Park on the concrete, break out the beach chairs, and enjoy parking-lot beach vibes.</p>
+        <div class="note-card ocean">
+          <h3>Check the ocean first</h3>
+          <p>Conditions change fast and every beach has its own mood. Before any swim or snorkel stop, check <a href="https://hawaiibeachsafety.com/big-island" target="_blank" rel="noopener">Hawaii Beach Safety (Big Island)</a> and the <a href="https://www.weather.gov/hfo/SRF" target="_blank" rel="noopener">NWS surf forecast</a>. When in doubt, don’t go out.</p>
         </div>
         <div class="note-card kona-water">
           <h3>Why Kona water is so clear</h3>
@@ -654,7 +824,7 @@ p { color:#eaf4f0; line-height:1.5; margin:0 0 14px }
       </div>
     </div>
   </section>
-  <div class="footer">Built from TK’s notes + Google Places enrichment. Verify hours, ocean conditions, and access before sending it.</div>
+  <div class="footer">Built from TK’s notes + Google Places enrichment. Ratings are from Google and change over time. Verify hours, ocean conditions, and access before you go.<br><span class="updated">Last updated December 2026.</span></div>
 <script>
 document.querySelectorAll('.card[data-photo-src]').forEach(card=>{
   const src=card.dataset.photoSrc;
@@ -663,7 +833,7 @@ document.querySelectorAll('.card[data-photo-src]').forEach(card=>{
   const caption=card.dataset.photoCaption || alt;
   const back=document.createElement('div');
   back.className='photo-back';
-  back.innerHTML=`<img src="${src}" alt="${alt}"><div class="photo-caption">${caption}</div>`;
+  back.innerHTML=`<img src="${src}" alt="${alt}" loading="lazy" decoding="async"><div class="photo-caption">${caption}</div>`;
   const btn=document.createElement('button');
   btn.type='button';
   btn.className='photo-toggle';
@@ -678,8 +848,83 @@ document.querySelectorAll('.card[data-photo-src]').forEach(card=>{
 });
 
 const cats = ['All','Beaches','Snorkel & Ocean','Restaurants','Biking','Volcano & Mountains','Shopping & Resorts','Scenic / Chill','Operators & Gear'];
-const filters=document.getElementById('filters');
-cats.forEach(cat=>{const b=document.createElement('button'); b.textContent=cat; if(cat==='All') b.className='active'; b.onclick=()=>{document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); document.querySelectorAll('.card').forEach(c=>{const tags=(c.dataset.tags||c.dataset.category||'').split('|'); c.style.display=(cat==='All'||tags.includes(cat))?'block':'none'});}; filters.appendChild(b)});
+const regions = [["all", "All regions"], ["kohala", "Kohala / North Kohala"], ["waikoloa", "Waikoloa / Mauna Lani"], ["kona", "Kona"], ["southkona", "South Kona"], ["east", "Hilo / Volcano / Mauna Kea"], ["hamakua", "Waimea / Hāmākua"]];
+const state = { cat:'All', region:'all' };
+const allCards = Array.from(document.querySelectorAll('#cards .card'));
+const statusEl = document.getElementById('filter-status');
+const grid = document.getElementById('cards');
+const empty = document.createElement('div');
+empty.className = 'empty-msg';
+empty.textContent = 'Nothing matches that combo. Try another region or type.';
+function applyFilters() {
+  let shown = 0;
+  allCards.forEach(c => {
+    const tags = (c.dataset.tags || c.dataset.category || '').split('|');
+    const regs = (c.dataset.region || '').split('|');
+    const okCat = state.cat === 'All' || tags.includes(state.cat);
+    const okReg = state.region === 'all' || regs.includes(state.region) || regs.includes('island');
+    const on = okCat && okReg;
+    c.style.display = on ? '' : 'none';
+    if (on) shown++;
+  });
+  if (shown === 0) grid.appendChild(empty); else empty.remove();
+  const filtered = state.cat !== 'All' || state.region !== 'all';
+  statusEl.innerHTML = filtered ? `Showing ${shown} of ${allCards.length} stops <button type="button" id="reset">Reset</button>` : `${allCards.length} stops`;
+  const r = document.getElementById('reset');
+  if (r) r.onclick = () => { state.cat = 'All'; state.region = 'all'; syncChips(); applyFilters(); };
+}
+function syncChips() {
+  document.querySelectorAll('#filters button').forEach(b => { const on = b.dataset.value === state.cat; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  document.querySelectorAll('#regions button').forEach(b => { const on = b.dataset.value === state.region; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+}
+function makeChips(el, items, key) {
+  items.forEach(([value, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.dataset.value = value;
+    b.onclick = () => { state[key] = value; syncChips(); applyFilters(); };
+    el.appendChild(b);
+  });
+}
+makeChips(document.getElementById('filters'), cats.map(c => [c, c]), 'cat');
+makeChips(document.getElementById('regions'), regions, 'region');
+syncChips();
+applyFilters();
+
+function showHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id) return;
+  const card = document.getElementById(id);
+  if (!card || !card.classList.contains('card')) return;
+  if (card.style.display === 'none') { state.cat = 'All'; state.region = 'all'; syncChips(); applyFilters(); }
+  card.scrollIntoView({ block:'start' });
+}
+window.addEventListener('hashchange', showHash);
+showHash();
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy') ? resolve() : reject(); } catch (e) { reject(e); }
+    ta.remove();
+  });
+}
+document.querySelectorAll('[data-share]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    const url = location.origin + location.pathname + a.getAttribute('href');
+    history.replaceState(null, '', a.getAttribute('href'));
+    copyText(url).then(() => {
+      a.classList.add('copied');
+      setTimeout(() => a.classList.remove('copied'), 1600);
+    }).catch(() => { window.prompt('Copy this link:', url); });
+  });
+});
 </script>
 </body>
 </html>
